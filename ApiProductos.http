@@ -1,0 +1,81 @@
+@host = https://localhost:7080
+
+### Categorías (con cantidad de productos)
+GET {{host}}/api/categorias
+
+### Productos de la categoría 2 (Monitores) -> 200 con 2 productos
+GET {{host}}/api/producto/categoria/2
+
+### Productos de la categoría 1 (Periféricos) -> 200 con 2 productos
+GET {{host}}/api/producto/categoria/1
+
+### Categoría 3 (Impresoras) existe pero no tiene productos -> 200 con []
+GET {{host}}/api/producto/categoria/3
+
+### Categoría inexistente -> 404
+GET {{host}}/api/producto/categoria/99
+
+### Id inválido -> 400
+GET {{host}}/api/producto/categoria/0
+
+### Buscar por nombre -> Monitor 24" y Monitor 27"
+GET {{host}}/api/productos/buscar?nombre=monitor
+
+### Buscar por nombre sin coincidencias -> 200 con []
+GET {{host}}/api/productos/buscar?nombre=zzz
+
+### Buscar sin nombre -> 400 "Debe ingresar un nombre"
+GET {{host}}/api/productos/buscar?nombre=
+
+### Precio mayor a 50.000 -> Teclado (85.000), Monitor 24" (950.000), Monitor 27" (1.650.000)
+GET {{host}}/api/productos/precio?importe=50000
+
+### Precio mayor a 2.000.000 -> 200 con []
+GET {{host}}/api/productos/precio?importe=2000000
+
+### Importe negativo -> 400
+GET {{host}}/api/productos/precio?importe=-1
+
+### Listar todos los productos
+GET {{host}}/api/productos
+
+### Obtener uno
+GET {{host}}/api/productos/1
+
+### Crear
+POST {{host}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Impresora láser",
+  "descripcion": "Impresora monocromática",
+  "precio": 1200000,
+  "stock": 2,
+  "categoriaId": 3
+}
+
+### Crear con categoría inexistente -> 400
+POST {{host}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Producto X",
+  "precio": 1000,
+  "stock": 1,
+  "categoriaId": 99
+}
+
+### Actualizar
+PUT {{host}}/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Teclado mecánico",
+  "descripcion": "Teclado USB mecánico",
+  "precio": 120000,
+  "stock": 8,
+  "categoriaId": 1
+}
+
+### Eliminar
+DELETE {{host}}/api/productos/2
