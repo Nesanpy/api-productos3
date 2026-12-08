@@ -96,17 +96,13 @@ En Swagger probá con `2`, `1`, `3` (lista vacía), `99` (404) y `0` (400).
 
 ## Ejecutar
 
-1. Abrí `ApiProductos.sln` en Visual Studio 2022 (o `dotnet run` en la carpeta).
-2. Si no usás LocalDB, cambiá la cadena `Conexion` en `appsettings.json`.
-3. Presioná F5 → Swagger en `https://localhost:7080/swagger`.
+1. Abrir `ApiProductos.sln` en Visual Studio (o `dotnet run` en la carpeta).
+2. Si no se usa LocalDB, cambiar la cadena `Conexion` en `appsettings.json`, por ejemplo:
+   `Server=localhost;Database=IpdmProductosDb;User Id=sa;Password=TU_CLAVE;TrustServerCertificate=True`
+3. Presionar F5. Se abre Swagger en `https://localhost:7080/swagger`.
+4. La base `IpdmProductosDb` y la tabla `Productos` se crean solas al iniciar
+   (`EnsureCreated`), con dos productos de ejemplo.
 
-La base (`IpdmProductosCategoriasDb`) y sus tablas se crean solas al iniciar con
-`EnsureCreated()`. **Importante:** `EnsureCreated()` no modifica una base que ya
-existe. Si cambiás el modelo, borrá la base (o cambiá su nombre en la cadena de
+**Importante:** `EnsureCreated()` no modifica una base que ya
+existe. Si se cambia el modelo, borrar la base (o cambiar su nombre en la cadena de
 conexión) para que se vuelva a crear.
-
-## Nota sobre migraciones
-
-Se usa `EnsureCreated()` porque las herramientas de migraciones de EF Core
-generan código en C#. Para migraciones en VB existe el paquete
-`EntityFrameworkCore.VisualBasic`; con él, reemplazá `EnsureCreated()` por `Migrate()`.
